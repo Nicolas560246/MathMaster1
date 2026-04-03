@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathMaster - Aprenda Matemática com Progressão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #f2f2f2;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        code, pre {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        header {
+            background: #1a1a1a;
+            border-bottom: 2px solid #ff8c42;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: #ff8c42;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #000;
+            font-size: 20px;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #ff8c42;
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #ff6b35;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #ff8c42;
+            color: #ff8c42;
+        }
+
+        .btn-secondary:hover {
+            background: #ff8c42;
+            color: #000;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .welcome-section {
+            margin-bottom: 3rem;
+        }
+
+        .welcome-section h2 {
+            font-size: 36px;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-section p {
+            font-size: 18px;
+            color: #999;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .stat-card.blue {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+        }
+
+        .stat-card.green {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .stat-card.orange {
+            background: linear-gradient(135deg, #ff8c42, #ff6b35);
+        }
+
+        .stat-card.red {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-desc {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .subjects-section h3 {
+            font-size: 24px;
+            margin-bottom: 1.5rem;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .subject-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .subject-card h4 {
+            margin-bottom: 1rem;
+            font-size: 16px;
+        }
+
+        .subject-stat {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 0.5rem;
+            color: #999;
+        }
+
+        .subject-stat-value {
+            color: #ff8c42;
+            font-weight: bold;
+        }
+
+        /* Learning Page */
+        .learning {
+            display: none;
+        }
+
+        .learning.active {
+            display: block;
+        }
+
+        .learning-container {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .sidebar-card.orange {
+            background: linear-gradient(135deg, #ff8c42, #ff6b35);
+        }
+
+        .sidebar-card.red {
+            background: linear-gradient(135deg, #fecaca, #fca5a5);
+            color: #7f1d1d;
+        }
+
+        .sidebar-card.blue {
+            background: linear-gradient(135deg, #bfdbfe, #93c5fd);
+            color: #1e3a8a;
+        }
+
+        .sidebar-card.purple {
+            background: linear-gradient(135deg, #e9d5ff, #ddd6fe);
+            color: #5b21b6;
+        }
+
+        .sidebar-card.gray {
+            background: #1a1a1a;
+            border: 1px solid #333;
+        }
+
+        .card-title {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            transition: width 0.3s;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .question-box {
+            background: linear-gradient(135deg, #fed7aa, #fecaca);
+            border-left: 4px solid #ff8c42;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .question-level {
+            font-size: 12px;
+            color: #c2410c;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            background: white;
+            color: #1f2937;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .option:hover {
+            border-color: #ff8c42;
+            background: #fef3f2;
+        }
+
+        .option.selected {
+            background: #fef3f2;
+            border-color: #ff8c42;
+        }
+
+        .option.correct {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #15803d;
+        }
+
+        .option.incorrect {
+            background: #fee2e2;
+            border-color: #dc2626;
+            color: #991b1b;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            font-size: 16px;
+        }
+
+        .feedback {
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .feedback.correct {
+            background: #dcfce7;
+            color: #15803d;
+            border: 2px solid #16a34a;
+        }
+
+        .feedback.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #dc2626;
+        }
+
+        .explanation-section {
+            display: none;
+        }
+
+        .explanation-section.active {
+            display: block;
+            animation: slideInUp 0.3s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .explanation-box {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .explanation-title {
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+
+        .explanation-text {
+            color: #1e40af;
+            font-size: 14px;
+        }
+
+        .collapsible {
+            background: #fef3f2;
+            border-left: 4px solid #ff8c42;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .collapsible-header {
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #92400e;
+        }
+
+        .collapsible-header:hover {
+            background: #fed7aa;
+        }
+
+        .collapsible-content {
+            display: none;
+            padding: 1rem;
+            border-top: 1px solid #fed7aa;
+            color: #92400e;
+        }
+
+        .collapsible-content.active {
+            display: block;
+        }
+
+        .steps {
+            list-style: none;
+        }
+
+        .steps li {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-number {
+            width: 24px;
+            height: 24px;
+            background: #a855f7;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .xp-earned {
+            text-align: center;
+            margin: 1rem 0;
+            font-weight: bold;
+            font-size: 18px;
+            color: #ff8c42;
+            background: rgba(255, 140, 66, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .learning-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                order: 2;
+            }
+
+            .main-content {
+                order: 1;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <div class="logo">M</div>
+            <div class="header-title">MathMaster</div>
+        </div>
+        <button class="btn-secondary" onclick="app.resetProgress()">Reiniciar</button>
+    </header>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="welcome-section">
+                <h2>Bem-vindo ao MathMaster!</h2>
+                <p>Aprenda matemática de forma progressiva com perguntas personalizadas, explicações detalhadas e macetes para resolver rápido.</p>
+                <button class="btn-primary" onclick="app.goToLearning()">Começar a Aprender</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card blue">
+                    <div class="stat-label">Total de Questões</div>
+                    <div class="stat-value" id="totalQuestions">0</div>
+                    <div class="stat-desc">questões respondidas</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-label">Acurácia Geral</div>
+                    <div class="stat-value" id="accuracy">0%</div>
+                    <div class="stat-desc">taxa de acerto</div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-label">Nível Atual</div>
+                    <div class="stat-value" id="level">1</div>
+                    <div class="stat-desc" id="xpDisplay">0 XP total</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">Sequência</div>
+                    <div class="stat-value" id="streak">0</div>
+                    <div class="stat-desc">respostas corretas</div>
+                </div>
+            </div>
+
+            <div class="subjects-section">
+                <h3>Progresso por Matéria</h3>
+                <div class="subjects-grid" id="subjectsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Page -->
+    <div class="learning" id="learning">
+        <div class="container">
+            <div class="learning-container">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div class="sidebar-card orange">
+                        <div class="card-title">Nível Geral</div>
+                        <div class="card-value" id="sidebarLevel">1</div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 0.5rem;">
+                                <span>XP</span>
+                                <span id="sidebarXP">0</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="xpBar" style="width: 0%"></div>
+                            </div>
+                            <div style="font-size: 11px; opacity: 0.9;" id="xpToNext">100 XP para o próximo nível</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card red">
+                        <div class="card-title">🔥 Sequência</div>
+                        <div class="card-value" id="sidebarStreak">0</div>
+                        <div class="card-desc">respostas corretas seguidas</div>
+                    </div>
+
+                    <div class="sidebar-card blue">
+                        <div class="card-title">MATÉRIA ATUAL</div>
+                        <div class="card-value" id="currentSubject" style="font-size: 20px;">Adição</div>
+                        <div style="margin-top: 1rem; font-size: 12px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Nível: <span id="subjectLevel">1</span></span>
+                                <span id="subjectXP">0</span> XP</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>Acurácia: <span id="subjectAccuracy">0</span>%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card purple">
+                        <div class="card-title">Progresso</div>
+                        <div style="font-size: 12px;">
+                            <div style="margin-bottom: 0.5rem;">Questões nesta matéria: <span id="questionsInSubject">0</span>/5</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="subjectProgressBar" style="width: 0%; background: #a855f7;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card gray">
+                        <div class="card-title">ESTATÍSTICAS</div>
+                        <div style="font-size: 12px;">
+                            <div>Total de questões: <span id="totalQuestionsStats">0</span></div>
+                            <div>Acurácia geral: <span id="accuracyStats">0</span>%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="main-content">
+                    <div class="question-box">
+                        <div class="question-level" id="questionLevel">Nível 1</div>
+                        <div class="question-text" id="questionText">10 + 1 = ?</div>
+                    </div>
+
+                    <div class="options" id="options"></div>
+
+                    <div id="feedbackContainer"></div>
+
+                    <button class="btn-primary btn-submit" id="submitBtn" onclick="app.submitAnswer()">Verificar Resposta</button>
+
+                    <div class="explanation-section" id="explanationSection">
+                        <div class="explanation-box">
+                            <div class="explanation-title">Explicação</div>
+                            <div class="explanation-text" id="explanationText"></div>
+                        </div>
+
+                        <div class="collapsible">
+                            <div class="collapsible-header" onclick="app.toggleCollapsible(this)">
+                                💡 Macete Rápido
+                                <span>▼</span>
+                            </div>
+                            <div class="collapsible-content active">
+                                <p id="tipText"></p>
+                            </div>
+                        </div>
+
+                        <div class="collapsible">
+                            <div class="collapsible-header" onclick="app.toggleCollapsible(this)">
+                                📖 Passo a Passo
+                                <span>▼</span>
+                            </div>
+                            <div class="collapsible-content active">
+                                <ol class="steps" id="stepsList"></ol>
+                            </div>
+                        </div>
+
+                        <div id="xpEarnedContainer"></div>
+
+                        <button class="btn-primary btn-submit" onclick="app.nextQuestion()" style="margin-top: 1rem;">Próxima Questão</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Engine de Questões
+        const questionEngine = {
+            subjects: ["addition", "subtraction", "multiplication", "division", "fractions", "percentages", "powers", "roots", "equations"],
+            
+            subjectNames: {
+                addition: "Adição",
+                subtraction: "Subtração",
+                multiplication: "Multiplicação",
+                division: "Divisão",
+                fractions: "Frações",
+                percentages: "Percentagens",
+                powers: "Potências",
+                roots: "Raízes",
+                equations: "Equações"
+            },
+
+            generateQuestion(subject, difficulty, usedIds = new Set()) {
+                const templates = {
+                    addition: [
+                        { diff: 1, gen: () => {
+                            const a = Math.floor(Math.random() * 10) + 1;
+                            const b = Math.floor(Math.random() * 10) + 1;
+                            const correct = a + b;
+                            return {
+                                question: `${a} + ${b} = ?`,
+                                options: [correct, correct + Math.floor(Math.random() * 5) + 1, correct - Math.floor(Math.random() * 3) + 1, correct + Math.floor(Math.random() * 10) + 6],
+                                correctAnswer: 0,
+                                explanation: `${a} + ${b} = ${correct}. Somamos ${a} com ${b} para obter ${correct}.`,
+                                tip: `Conte nos dedos ou use a reta numérica começando em ${a} e avançando ${b} posições.`,
+                                steps: [`Começamos com o número ${a}`, `Adicionamos ${b} unidades`, `Resultado: ${correct}`]
+                            };
+                        }},
+                        { diff: 2, gen: () => {
+                            const a = Math.floor(Math.random() * 40) + 10;
+                            const b = Math.floor(Math.random() * 40) + 10;
+                            const correct = a + b;
+                            return {
+                                question: `${a} + ${b} = ?`,
+                                options: [correct, correct + Math.floor(Math.random() * 10) + 1, correct - Math.floor(Math.random() * 10) + 1, correct + Math.floor(Math.random() * 20) + 11],
+                                correctAnswer: 0,
+                                explanation: `${a} + ${b} = ${correct}. Somamos as dezenas e unidades separadamente.`,
+                                tip: `Arredonde para dezenas próximas: ${Math.round(a / 10) * 10} + ${Math.round(b / 10) * 10} ≈ ${correct}`,
+                                steps: [`Decomponha: ${a} = ${Math.floor(a / 10)} dezenas + ${a % 10} unidades`, `Decomponha: ${b} = ${Math.floor(b / 10)} dezenas + ${b % 10} unidades`, `Some as dezenas: ${Math.floor(a / 10)} + ${Math.floor(b / 10)} = ${Math.floor(a / 10) + Math.floor(b / 10)}`, `Some as unidades: ${a % 10} + ${b % 10} = ${(a % 10) + (b % 10)}`, `Resultado: ${correct}`]
+                            };
+                        }}
+                    ],
+                    subtraction: [
+                        { diff: 1, gen: () => {
+                            const a = Math.floor(Math.random() * 10) + 5;
+                            const b = Math.floor(Math.random() * (a - 1)) + 1;
+                            const correct = a - b;
+                            return {
+                                question: `${a} - ${b} = ?`,
+                                options: [correct, correct + Math.floor(Math.random() * 5) + 1, correct - Math.floor(Math.random() * 3) + 1, correct + Math.floor(Math.random() * 10) + 6],
+                                correctAnswer: 0,
+                                explanation: `${a} - ${b} = ${correct}. Subtraímos ${b} de ${a} para obter ${correct}.`,
+                                tip: `Conte para trás: começando em ${a}, volte ${b} passos.`,
+                                steps: [`Começamos com ${a}`, `Subtraímos ${b}`, `Resultado: ${correct}`]
+                            };
+                        }},
+                        { diff: 2, gen: () => {
+                            const a = Math.floor(Math.random() * 80) + 20;
+                            const b = Math.floor(Math.random() * (a - 5)) + 10;
+                            const correct = a - b;
+                            return {
+                                question: `${a} - ${b} = ?`,
+                                options: [correct, correct + Math.floor(Math.random() * 15) + 1, correct - Math.floor(Math.random() * 15) + 1, correct + Math.floor(Math.random() * 30) + 16],
+                                correctAnswer: 0,
+                                explanation: `${a} - ${b} = ${correct}. Subtraímos as dezenas e unidades.`,
+                                tip: `Use o método do complemento: ${a} - ${b} = ${a} - ${Math.round(b / 10) * 10} + ${Math.round(b / 10) * 10 - b}`,
+                                steps: [`Decomponha: ${a} = ${Math.floor(a / 10)} dezenas + ${a % 10} unidades`, `Decomponha: ${b} = ${Math.floor(b / 10)} dezenas + ${b % 10} unidades`, `Subtraia as dezenas: ${Math.floor(a / 10)} - ${Math.floor(b / 10)} = ${Math.floor(a / 10) - Math.floor(b / 10)}`, `Subtraia as unidades: ${a % 10} - ${b % 10} = ${(a % 10) - (b % 10)}`, `Resultado: ${correct}`]
+                            };
+                        }}
+                    ],
+                    multiplication: [
+                        { diff: 1, gen: () => {
+                            const a = Math.floor(Math.random() * 9) + 2;
+                            const b = Math.floor(Math.random() * 9) + 2;
+                            const correct = a * b;
+                            return {
+                                question: `${a} × ${b} = ?`,
+                                options: [correct, correct + Math.floor(Math.random() * 10) + 1, correct - Math.floor(Math.random() * 5) + 1, correct + Math.floor(Math.random() * 20) + 11],
+                                correctAnswer: 0,
+                                explanation: `${a} × ${b} = ${correct}. Multiplicação é somar ${a} ${b} vezes.`,
+                                tip: `${a} × ${b} = ${Array(b).fill(a).join(" + ")} = ${correct}`,
+                                steps: [`Multiplicação significa repetir ${a} um total de ${b} vezes`, `${a} + ${a}${b > 2 ? " + " + a : ""}${b > 3 ? " + ..." : ""} = ${correct}`, `Resultado: ${correct}`]
+                            };
+                        }},
+                        { diff: 2, gen: () => {
+                            const a = Math.floor(Math.random() * 11) + 10;
+                            const b = Math.floor(Math.random() * 11) + 10;
+                            const correct = a * b;
+                            return {
+                                question: `${a} × ${b} = ?`,
+                                options: [correct, correct + Math.floor(Math.random() * 50) + 10, correct - Math.floor(Math.random() * 50) + 10, correct + Math.floor(Math.random() * 100) + 51],
+                                correctAnswer: 0,
+                                explanation: `${a} × ${b} = ${correct}. Use a propriedade distributiva.`,
+                                tip: `(${Math.floor(a / 10)} × 10 + ${a % 10}) × ${b} = ${Math.floor(a / 10) * b * 10} + ${(a % 10) * b} = ${correct}`,
+                                steps: [`Decomponha ${a} = ${Math.floor(a / 10)} × 10 + ${a % 10}`, `Multiplique cada parte por ${b}`, `${Math.floor(a / 10)} × 10 × ${b} = ${Math.floor(a / 10) * b * 10}`, `${a % 10} × ${b} = ${(a % 10) * b}`, `Some: ${Math.floor(a / 10) * b * 10} + ${(a % 10) * b} = ${correct}`]
+                            };
+                        }}
+                    ],
+                    division: [
+                        { diff: 1, gen: () => {
+                            const divisor = Math.floor(Math.random() * 9) + 2;
+                            const quotient = Math.floor(Math.random() * 9) + 2;
+                            const dividend = divisor * quotient;
+                            return {
+                                question: `${dividend} ÷ ${divisor} = ?`,
+                                options: [quotient, quotient + Math.floor(Math.random() * 5) + 1, quotient - Math.floor(Math.random() * 3) + 1, quotient + Math.floor(Math.random() * 10) + 6],
+                                correctAnswer: 0,
+                                explanation: `${dividend} ÷ ${divisor} = ${quotient}. Divisão é o inverso da multiplicação.`,
+                                tip: `Pense: ${divisor} × ? = ${dividend}. A resposta é ${quotient}.`,
+                                steps: [`Divisão é repartir ${dividend} em ${divisor} partes iguais`, `${divisor} × ${quotient} = ${dividend}`, `Resultado: ${quotient}`]
+                            };
+                        }},
+                        { diff: 2, gen: () => {
+                            const divisor = Math.floor(Math.random() * 11) + 5;
+                            const quotient = Math.floor(Math.random() * 11) + 5;
+                            const dividend = divisor * quotient;
+                            return {
+                                question: `${dividend} ÷ ${divisor} = ?`,
+                                options: [quotient, quotient + Math.floor(Math.random() * 10) + 1, quotient - Math.floor(Math.random() * 10) + 1, quotient + Math.floor(Math.random() * 20) + 11],
+                                correctAnswer: 0,
+                                explanation: `${dividend} ÷ ${divisor} = ${quotient}. Use o algoritmo da divisão.`,
+                                tip: `Procure: ${divisor} × ? = ${dividend}. Ou: quantas vezes ${divisor} cabe em ${dividend}?`,
+                                steps: [`Quantas vezes ${divisor} cabe em ${dividend}?`, `${divisor} × ${quotient} = ${dividend}`, `Resultado: ${quotient}`]
+                            };
+                        }}
+                    ],
+                    fractions: [
+                        { diff: 2, gen: () => {
+                            const num1 = Math.floor(Math.random() * 5) + 1;
+                            const den1 = Math.floor(Math.random() * 7) + 2;
+                            const num2 = Math.floor(Math.random() * 5) + 1;
+                            const den2 = Math.floor(Math.random() * 7) + 2;
+                            const resultNum = num1 * den2 + num2 * den1;
+                            const resultDen = den1 * den2;
+                            const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+                            const g = gcd(resultNum, resultDen);
+                            return {
+                                question: `${num1}/${den1} + ${num2}/${den2} = ?`,
+                                options: [`${resultNum / g}/${resultDen / g}`, `${resultNum}/${resultDen}`, `${resultNum + 1}/${resultDen}`, `${resultNum - 1}/${resultDen}`],
+                                correctAnswer: 0,
+                                explanation: `${num1}/${den1} + ${num2}/${den2} = ${resultNum / g}/${resultDen / g}. Encontre o denominador comum.`,
+                                tip: `MMC(${den1}, ${den2}) = ${resultDen}. Converta: ${num1}/${den1} = ${num1 * den2}/${resultDen} e ${num2}/${den2} = ${num2 * den1}/${resultDen}`,
+                                steps: [`Encontre o MMC dos denominadores: MMC(${den1}, ${den2}) = ${resultDen}`, `Converta ${num1}/${den1} para denominador ${resultDen}: ${num1 * den2}/${resultDen}`, `Converta ${num2}/${den2} para denominador ${resultDen}: ${num2 * den1}/${resultDen}`, `Some os numeradores: ${num1 * den2} + ${num2 * den1} = ${resultNum}`, `Simplifique se possível: ${resultNum / g}/${resultDen / g}`]
+                            };
+                        }}
+                    ],
+                    percentages: [
+                        { diff: 2, gen: () => {
+                            const percent = Math.floor(Math.random() * 81) + 10;
+                            const total = Math.floor(Math.random() * 151) + 50;
+                            const correct = Math.round((percent * total) / 100);
+                            return {
+                                question: `Qual é ${percent}% de ${total}?`,
+                                options: [correct, correct + Math.floor(Math.random() * 20) + 5, correct - Math.floor(Math.random() * 20) + 5, correct + Math.floor(Math.random() * 40) + 21],
+                                correctAnswer: 0,
+                                explanation: `${percent}% de ${total} = ${correct}. Percentagem é uma fração de 100.`,
+                                tip: `${percent}% = ${percent}/100. Então: (${percent}/100) × ${total} = ${correct}`,
+                                steps: [`Percentagem significa "por cada 100"`, `${percent}% = ${percent}/100`, `Multiplique pelo total: (${percent}/100) × ${total}`, `= ${(percent * total) / 100}`, `Resultado: ${correct}`]
+                            };
+                        }}
+                    ],
+                    powers: [
+                        { diff: 3, gen: () => {
+                            const base = Math.floor(Math.random() * 9) + 2;
+                            const exp = Math.floor(Math.random() * 4) + 2;
+                            const correct = Math.pow(base, exp);
+                            return {
+                                question: `${base}^${exp} = ?`,
+                                options: [correct, correct + Math.floor(Math.random() * 50) + 10, correct - Math.floor(Math.random() * 50) + 10, correct + Math.floor(Math.random() * 100) + 51],
+                                correctAnswer: 0,
+                                explanation: `${base}^${exp} = ${correct}. Potência é multiplicar a base por si mesma.`,
+                                tip: `${base}^${exp} = ${Array(exp).fill(base).join(" × ")} = ${correct}`,
+                                steps: [`${base}^${exp} significa multiplicar ${base} por si mesmo ${exp} vezes`, `${Array(exp).fill(base).join(" × ")}`, `Resultado: ${correct}`]
+                            };
+                        }}
+                    ],
+                    roots: [
+                        { diff: 3, gen: () => {
+                            const base = Math.floor(Math.random() * 9) + 2;
+                            const radicand = base * base;
+                            return {
+                                question: `√${radicand} = ?`,
+                                options: [base, base + Math.floor(Math.random() * 5) + 1, base - Math.floor(Math.random() * 3) + 1, base + Math.floor(Math.random() * 10) + 6],
+                                correctAnswer: 0,
+                                explanation: `√${radicand} = ${base}. Raiz quadrada é o inverso da potência.`,
+                                tip: `Pense: qual número multiplicado por si mesmo dá ${radicand}? ${base} × ${base} = ${radicand}`,
+                                steps: [`Raiz quadrada é o inverso de potência`, `Procure: ? × ? = ${radicand}`, `${base} × ${base} = ${radicand}`, `Resultado: ${base}`]
+                            };
+                        }}
+                    ],
+                    equations: [
+                        { diff: 3, gen: () => {
+                            const x = Math.floor(Math.random() * 19) + 2;
+                            const b = Math.floor(Math.random() * 20) + 1;
+                            const a = Math.floor(Math.random() * 4) + 2;
+                            const result = a * x + b;
+                            return {
+                                question: `${a}x + ${b} = ${result}. Qual é o valor de x?`,
+                                options: [x, x + Math.floor(Math.random() * 5) + 1, x - Math.floor(Math.random() * 5) + 1, x + Math.floor(Math.random() * 10) + 6],
+                                correctAnswer: 0,
+                                explanation: `${a}x + ${b} = ${result}. Isole x subtraindo ${b} e dividindo por ${a}.`,
+                                tip: `Passe o ${b} para o outro lado: ${a}x = ${result} - ${b} = ${result - b}. Depois divida por ${a}: x = ${result - b}/${a} = ${x}`,
+                                steps: [`Equação: ${a}x + ${b} = ${result}`, `Subtraia ${b} dos dois lados: ${a}x = ${result} - ${b}`, `${a}x = ${result - b}`, `Divida por ${a}: x = ${result - b}/${a}`, `x = ${x}`]
+                            };
+                        }}
+                    ]
+                };
+
+                const subjectTemplates = templates[subject] || templates.addition;
+                const template = subjectTemplates.find(t => t.diff === difficulty) || subjectTemplates[0];
+                const q = template.gen();
+                
+                return {
+                    id: `q_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                    subject,
+                    difficulty,
+                    question: q.question,
+                    options: q.options.sort(() => Math.random() - 0.5),
+                    correctAnswer: q.options.indexOf(q.options[0]),
+                    explanation: q.explanation,
+                    tip: q.tip,
+                    steps: q.steps
+                };
+            }
+        };
+
+        // App Principal
+        const app = {
+            progress: {
+                currentLevel: 1,
+                totalXP: 0,
+                streak: 0,
+                subjectProgress: {},
+                usedQuestionIds: new Set(),
+                currentSubjectIndex: 0,
+                questionsInCurrentSubject: 0
+            },
+
+            currentQuestion: null,
+            selectedOption: null,
+            answered: false,
+
+            init() {
+                this.loadProgress();
+                this.initializeSubjects();
+                this.showDashboard();
+            },
+
+            loadProgress() {
+                const saved = localStorage.getItem('mathmaster_progress');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    this.progress = {
+                        ...parsed,
+                        usedQuestionIds: new Set(parsed.usedQuestionIds || [])
+                    };
+                }
+            },
+
+            saveProgress() {
+                const toSave = {
+                    ...this.progress,
+                    usedQuestionIds: Array.from(this.progress.usedQuestionIds)
+                };
+                localStorage.setItem('mathmaster_progress', JSON.stringify(toSave));
+            },
+
+            initializeSubjects() {
+                questionEngine.subjects.forEach(subject => {
+                    if (!this.progress.subjectProgress[subject]) {
+                        this.progress.subjectProgress[subject] = {
+                            level: 1,
+                            xp: 0,
+                            correctAnswers: 0,
+                            totalAnswers: 0,
+                            accuracy: 0
+                        };
+                    }
+                });
+            },
+
+            showDashboard() {
+                document.getElementById('dashboard').classList.add('active');
+                document.getElementById('learning').classList.remove('active');
+                this.updateDashboard();
+            },
+
+            updateDashboard() {
+                const totalQuestions = Object.values(this.progress.subjectProgress).reduce((a, b) => a + b.totalAnswers, 0);
+                const totalCorrect = Object.values(this.progress.subjectProgress).reduce((a, b) => a + b.correctAnswers, 0);
+                const accuracy = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+
+                document.getElementById('totalQuestions').textContent = totalQuestions;
+                document.getElementById('accuracy').textContent = accuracy + '%';
+                document.getElementById('level').textContent = this.progress.currentLevel;
+                document.getElementById('xpDisplay').textContent = this.progress.totalXP + ' XP total';
+                document.getElementById('streak').textContent = this.progress.streak;
+
+                const subjectsGrid = document.getElementById('subjectsGrid');
+                subjectsGrid.innerHTML = '';
+                Object.entries(this.progress.subjectProgress).forEach(([subject, stats]) => {
+                    const card = document.createElement('div');
+                    card.className = 'subject-card';
+                    card.innerHTML = `
+                        <h4>${questionEngine.subjectNames[subject]}</h4>
+                        <div class="subject-stat">
+                            <span>Nível</span>
+                            <span class="subject-stat-value">${stats.level}</span>
+                        </div>
+                        <div class="subject-stat">
+                            <span>XP</span>
+                            <span class="subject-stat-value">${stats.xp}</span>
+                        </div>
+                        <div class="subject-stat">
+                            <span>Questões</span>
+                            <span class="subject-stat-value">${stats.totalAnswers}</span>
+                        </div>
+                        <div class="subject-stat">
+                            <span>Acurácia</span>
+                            <span class="subject-stat-value">${Math.round(stats.accuracy)}%</span>
+                        </div>
+                    `;
+                    subjectsGrid.appendChild(card);
+                });
+            },
+
+            goToLearning() {
+                document.getElementById('dashboard').classList.remove('active');
+                document.getElementById('learning').classList.add('active');
+                this.generateNewQuestion();
+            },
+
+            generateNewQuestion() {
+                const subject = questionEngine.subjects[this.progress.currentSubjectIndex];
+                const difficulty = Math.min(this.progress.subjectProgress[subject].level, 5);
+                this.currentQuestion = questionEngine.generateQuestion(subject, difficulty, this.progress.usedQuestionIds);
+                this.selectedOption = null;
+                this.answered = false;
+                this.renderQuestion();
+                this.updateSidebar();
+            },
+
+            renderQuestion() {
+                document.getElementById('questionLevel').textContent = `Nível ${this.currentQuestion.difficulty}`;
+                document.getElementById('questionText').textContent = this.currentQuestion.question;
+
+                const optionsContainer = document.getElementById('options');
+                optionsContainer.innerHTML = '';
+                this.currentQuestion.options.forEach((option, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option';
+                    btn.textContent = option;
+                    btn.onclick = () => this.selectOption(index);
+                    optionsContainer.appendChild(btn);
+                });
+
+                document.getElementById('feedbackContainer').innerHTML = '';
+                document.getElementById('explanationSection').classList.remove('active');
+                document.getElementById('submitBtn').style.display = 'block';
+            },
+
+            selectOption(index) {
+                if (this.answered) return;
+                this.selectedOption = index;
+                const options = document.querySelectorAll('.option');
+                options.forEach((opt, i) => {
+                    opt.classList.toggle('selected', i === index);
+                });
+            },
+
+            submitAnswer() {
+                if (this.selectedOption === null) return;
+
+                this.answered = true;
+                const isCorrect = this.selectedOption === this.currentQuestion.correctAnswer;
+
+                // Mostrar feedback
+                const feedbackContainer = document.getElementById('feedbackContainer');
+                const feedback = document.createElement('div');
+                feedback.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+                feedback.textContent = isCorrect ? '✓ Parabéns! Resposta correta!' : '✗ Resposta incorreta. Tente novamente!';
+                feedbackContainer.appendChild(feedback);
+
+                // Marcar opções
+                const options = document.querySelectorAll('.option');
+                options.forEach((opt, i) => {
+                    if (i === this.currentQuestion.correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (i === this.selectedOption && !isCorrect) {
+                        opt.classList.add('incorrect');
+                    }
+                    opt.style.pointerEvents = 'none';
+                });
+
+                // Atualizar progresso
+                const xpEarned = this.recordAnswer(isCorrect);
+
+                // Mostrar explicação
+                setTimeout(() => {
+                    document.getElementById('explanationText').textContent = this.currentQuestion.explanation;
+                    document.getElementById('tipText').textContent = this.currentQuestion.tip;
+                    
+                    const stepsList = document.getElementById('stepsList');
+                    stepsList.innerHTML = '';
+                    this.currentQuestion.steps.forEach((step, i) => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `<span class="step-number">${i + 1}</span><span>${step}</span>`;
+                        stepsList.appendChild(li);
+                    });
+
+                    const xpContainer = document.getElementById('xpEarnedContainer');
+                    xpContainer.innerHTML = `<div class="xp-earned">+${xpEarned} XP</div>`;
+
+                    document.getElementById('explanationSection').classList.add('active');
+                    document.getElementById('submitBtn').style.display = 'none';
+                }, 500);
+            },
+
+            recordAnswer(isCorrect) {
+                const subject = questionEngine.subjects[this.progress.currentSubjectIndex];
+                const stats = this.progress.subjectProgress[subject];
+
+                stats.totalAnswers += 1;
+
+                let xpEarned = 0;
+                if (isCorrect) {
+                    stats.correctAnswers += 1;
+                    this.progress.streak += 1;
+                    xpEarned = 10 * this.currentQuestion.difficulty + Math.min(this.progress.streak * 2, 20);
+                } else {
+                    this.progress.streak = 0;
+                    xpEarned = 2 * this.currentQuestion.difficulty;
+                }
+
+                this.progress.totalXP += xpEarned;
+                stats.xp += xpEarned;
+                stats.accuracy = (stats.correctAnswers / stats.totalAnswers) * 100;
+
+                this.progress.currentLevel = Math.floor(this.progress.totalXP / 100) + 1;
+                stats.level = Math.floor(stats.xp / 50) + 1;
+
+                this.progress.usedQuestionIds.add(this.currentQuestion.id);
+                this.progress.questionsInCurrentSubject += 1;
+
+                if (this.progress.questionsInCurrentSubject >= 5) {
+                    this.progress.currentSubjectIndex = (this.progress.currentSubjectIndex + 1) % questionEngine.subjects.length;
+                    this.progress.questionsInCurrentSubject = 0;
+                }
+
+                this.saveProgress();
+                this.updateSidebar();
+
+                return xpEarned;
+            },
+
+            updateSidebar() {
+                const subject = questionEngine.subjects[this.progress.currentSubjectIndex];
+                const stats = this.progress.subjectProgress[subject];
+
+                document.getElementById('sidebarLevel').textContent = this.progress.currentLevel;
+                document.getElementById('sidebarXP').textContent = this.progress.totalXP;
+                document.getElementById('xpBar').style.width = ((this.progress.totalXP % 100) / 100 * 100) + '%';
+                document.getElementById('xpToNext').textContent = (100 - (this.progress.totalXP % 100)) + ' XP para o próximo nível';
+
+                document.getElementById('sidebarStreak').textContent = this.progress.streak;
+                document.getElementById('currentSubject').textContent = questionEngine.subjectNames[subject];
+                document.getElementById('subjectLevel').textContent = stats.level;
+                document.getElementById('subjectXP').textContent = stats.xp;
+                document.getElementById('subjectAccuracy').textContent = Math.round(stats.accuracy);
+                document.getElementById('questionsInSubject').textContent = this.progress.questionsInCurrentSubject;
+                document.getElementById('subjectProgressBar').style.width = ((this.progress.questionsInCurrentSubject / 5) * 100) + '%';
+
+                const totalQuestions = Object.values(this.progress.subjectProgress).reduce((a, b) => a + b.totalAnswers, 0);
+                const totalCorrect = Object.values(this.progress.subjectProgress).reduce((a, b) => a + b.correctAnswers, 0);
+                document.getElementById('totalQuestionsStats').textContent = totalQuestions;
+                document.getElementById('accuracyStats').textContent = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+            },
+
+            nextQuestion() {
+                this.generateNewQuestion();
+            },
+
+            toggleCollapsible(header) {
+                const content = header.nextElementSibling;
+                content.classList.toggle('active');
+                header.style.background = content.classList.contains('active') ? '' : '#fed7aa';
+            },
+
+            resetProgress() {
+                if (confirm('Tem certeza que deseja reiniciar seu progresso?')) {
+                    localStorage.removeItem('mathmaster_progress');
+                    this.progress = {
+                        currentLevel: 1,
+                        totalXP: 0,
+                        streak: 0,
+                        subjectProgress: {},
+                        usedQuestionIds: new Set(),
+                        currentSubjectIndex: 0,
+                        questionsInCurrentSubject: 0
+                    };
+                    this.initializeSubjects();
+                    this.showDashboard();
+                }
+            }
+        };
+
+        // Inicializar app
+        window.addEventListener('DOMContentLoaded', () => app.init());
+    </script>
+</body>
+</html>
